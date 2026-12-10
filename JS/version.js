@@ -40,13 +40,42 @@ async function ver(){
                 )
     }
 }
-function versionNumber(i){
-    return (releases[i].html_url
-                    .split("/")
-                    .pop())
-}
-function compareVer(ver1, ver2){
+async function HAHAver(){
+    try{
+        const versions = await fetch("https://api.github.com/repos/loglot/HARDHAT/releases")
+        if(!versions.ok){
+            throw new Error("Could Not Fetch Versions")
+        }else{
+            var list= await versions.json()
+            var release=list[0]
+            if(compareVer(HAHAVer,getver(release),false)){
+                echo("-title-|-New HARDHAT Version Available")
+                echo("New HARDHAT Version Available")
 
+            }else{
+                echo("-title-|-New HARDHAT Version Not Available")
+                echo("New HARDHAT Version Not Available")
+
+            }
+        }
+        start.style.display="inline-block"
+    }catch(err){
+        console.warn(err)
+        echo("-error")
+        echo("-title-|-Could Not Connect To github.com")
+        echo("Could Not Connect To github.com")
+    }
+}
+function versionNumber(i){
+    return (getver(releases[i]))
+}
+function getver(i){
+    return (i.html_url.split("/").pop())
+}
+function compareVer(ver1, ver2,eq=true){
+    if(ver1=="continuous" || ver1.split("(")[0]=="Latest "){
+        return true
+    }
     const split = [ver1.split("."),ver2.split("."),[]]
     for(let i in split){
         for (let x in split[i]){
@@ -63,7 +92,7 @@ function compareVer(ver1, ver2){
             return false
         }
     }
-    return true
+    return eq
 }
 verSel.addEventListener("change",(e)=>{
     var release=e.target.value

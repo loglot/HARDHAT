@@ -3,6 +3,9 @@ var path=document.getElementById("path")
 var FEZ=document.getElementById("FEZ")
 var HAT=document.getElementById("HAT")
 var title=document.getElementById("h")
+var subtitle=document.getElementById("subtitle")
+var HAHAVer="1.3.2"
+subtitle.innerHTML="The FEZ Mod Manager | v"+HAHAVer
 // var clog=document.getElementById("curl")
 var release=0
 var curver=""
@@ -35,4 +38,5 @@ HAT.addEventListener("click",(e)=>{
 // window.electronAPI.exec(['./SH/find.sh',[]])
 refresh()
 ver()
+HAHAver()
 mod()

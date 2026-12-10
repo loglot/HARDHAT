@@ -141,7 +141,7 @@ async function mod(){
         pagemod.innerHTML=`
             <div class="center front">
                 <div class="fit installchip">
-                    <h1>Cannot connect to GameBanana</h1>
+                    <h1 class='warn'>Cannot connect to GameBanana</h1>
                 </div>
             </div>`
     }
