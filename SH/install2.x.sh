@@ -53,13 +53,14 @@ if [ $check = 1 ]; then
             echo  "-title-|-Restoring Backup"
             cd $3
             if [ -d $3/Mods ]; then
-                cp -Rv Mods $home/modbak
+                rm -Rv $home/modbak
+                mv Mods $home/modbak
             fi
             
             rm -r *
             unzip $home/backup.zip
             if [ -d $home/modbak ]; then
-                cp -Rv $home/modbak ./
+                cp -Rv $home/modbak ./Mods
             fi
             sleep .5
 
@@ -85,7 +86,7 @@ if [ $check = 1 ]; then
             echo "-title-|-Wrong Install Script Used??"
             echo  "-error"
         else
-            if [ -f $3/HAT ]; then
+            if [[ -f $3/HAT || -f $3/HAT.dll ]]; then
                 echo  "-title-|-Complete!"
                 echo  "-finish"
                 echo "$3" > $home/path 

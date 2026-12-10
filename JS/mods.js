@@ -96,39 +96,54 @@ function populateMod(namne){// skrew it, this typo is canon now
     `)
 }
 async function mod(){
-    const versions = await fetch("https://gamebanana.com/apiv12/Game/9985/Subfeed")
-    pagemod.innerHTML=""
-    if(!versions.ok){
-        throw new Error("Could Not Fetch Mods")
-        pagemod.innerHTML="<h1 class='warn'>Could Not Fetch Mods</h1>"
-    }else{
-        var obj= await versions.json()
-        var list=obj._aRecords
-        mods=list
-        // console.log(list)
-        // console.log(list._aRecords)
-        for(let i = 0; i<list.length;i++){
-            if(list[i]._aRootCategory._sName=="HAT Mods"){
-                var img=list[i]._aPreviewMedia._aImages[0]
-                const mod = await fetch("https://gamebanana.com/apiv12/Mod/"+list[i]._idRow+"/ProfilePage")
-                var modobj= await mod.json()
-                var file = modobj._aFiles[0]
-                console.log(modobj)
-                pagemod.insertAdjacentHTML('beforeend',`
-                    <div class="mod" id="${file._sFile}">
-                        <img class="modimg" src="${img._sBaseUrl+"/"+img._sFile}">
-                        <h2>${list[i]._sName}</h2>
-                        <p>${modobj._sDescription}</p>
-                        <button onclick='installmod(
-                            "${file._sDownloadUrl}",
-                            "${file._sFile}",
-                            "${list[i]._sName}"
-                        )'>Install</button>
-                        <a href="${list[i]._sProfileUrl}"><button>Open Mod Page</button></a>
-                    </div>
-                `)
+    try{
+        pagemod.innerHTML=`
+            <div class="center front">
+                <div class="fit installchip">
+                    <h1>Fetching mods from GameBanana...</h1>
+                </div>
+            </div>`
+        const versions = await fetch("https://gamebanana.com/apiv12/Game/9985/Subfeed")
+        pagemod.innerHTML=""
+        if(!versions.ok){
+            throw new Error("Could Not Fetch Mods")
+            pagemod.innerHTML="<h1 class='warn'>Could Not Fetch Mods</h1>"
+        }else{
+            var obj= await versions.json()
+            var list=obj._aRecords
+            mods=list
+            // console.log(list)
+            // console.log(list._aRecords)
+            for(let i = 0; i<list.length;i++){
+                if(list[i]._aRootCategory._sName=="HAT Mods"){
+                    var img=list[i]._aPreviewMedia._aImages[0]
+                    const mod = await fetch("https://gamebanana.com/apiv12/Mod/"+list[i]._idRow+"/ProfilePage")
+                    var modobj= await mod.json()
+                    var file = modobj._aFiles[0]
+                    console.log(modobj)
+                    pagemod.insertAdjacentHTML('beforeend',`
+                        <div class="mod" id="${file._sFile}">
+                            <img class="modimg" src="${img._sBaseUrl+"/"+img._sFile}">
+                            <h2>${list[i]._sName}</h2>
+                            <p>${modobj._sDescription}</p>
+                            <button onclick='installmod(
+                                "${file._sDownloadUrl}",
+                                "${file._sFile}",
+                                "${list[i]._sName}"
+                            )'>Install</button>
+                            <a href="${list[i]._sProfileUrl}"><button>Open Mod Page</button></a>
+                        </div>
+                    `)
+                }
             }
         }
+    }catch(err){
+        pagemod.innerHTML=`
+            <div class="center front">
+                <div class="fit installchip">
+                    <h1>Cannot connect to GameBanana</h1>
+                </div>
+            </div>`
     }
 }
 async function refresh(){

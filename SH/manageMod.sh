@@ -27,6 +27,7 @@ if [ -d $home ]; then
         echo "-title-|-unpacked $2"
         echo  "-finish"
     elif [ $3 = "disable" ]; then
+        echo "" >> ./ignorelist.txt
         echo "$2" >> ./ignorelist.txt
         echo "-title-|-disabled $2"
         echo  "-finish"

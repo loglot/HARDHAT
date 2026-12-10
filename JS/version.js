@@ -5,26 +5,40 @@ var depricated=document.getElementById("depricated")
 var unsupported=document.getElementById("unsupported")
 var curver="0.0.0"
 async function ver(){
-    const versions = await fetch("https://api.github.com/repos/FEZModding/HAT/releases")
-    if(!versions.ok){
-        throw new Error("Could Not Fetch Versions")
-    }else{
-        var list= await versions.json()
-        releases=list
-        // console.log(list)
-        verSel.innerHTML=''
-        var makeVer=(ver, i)=>{
-            verSel.appendChild(
-                new Option(ver,i)
-            )
-        }
+    try{
+        const versions = await fetch("https://api.github.com/repos/FEZModding/HAT/releases")
+        if(!versions.ok){
+            throw new Error("Could Not Fetch Versions")
+        }else{
+            var list= await versions.json()
+            releases=list
+            // console.log(list)
+            verSel.innerHTML=''
+            var makeVer=(ver, i)=>{
+                verSel.appendChild(
+                    new Option(ver,i)
+                )
+            }
 
-        makeVer("Latest ("+versionNumber(0)+")",0)
-        for(let i = 1; i<list.length;i++){
-            makeVer(versionNumber(i),i)
+            for(let i = 0; i<list.length;i++){
+                if (i==0){
+                    makeVer("Latest ("+versionNumber(0)+")",0)
+                }else{
+                    makeVer(versionNumber(i),i)
+                }
+            }
+            verSel.selectedIndex=0
         }
+        start.style.display="inline-block"
+    }catch(err){
+        echo("-error")
+        echo("-title-|-Could Not Connect To github.com")
+        echo("Could Not Connect To github.com")
+            verSel.innerHTML=''
+                verSel.appendChild(
+                    new Option("Failed",0)
+                )
     }
-    start.style.display="inline-block"
 }
 function versionNumber(i){
     return (releases[i].html_url
@@ -52,15 +66,14 @@ function compareVer(ver1, ver2){
     return true
 }
 verSel.addEventListener("change",(e)=>{
-    release=e.target.value
+    var release=e.target.value
     console.log(release+" "+versionNumber(release))
-    var ver=versionNumber(release)
+    var ver=versionNumber(Math.max(release,1))
 
-
-    const dep = !compareVer(ver, "2.0.0")
+    const dep = !compareVer(ver, "3.0.0")
     const uns = !compareVer(ver, "2.0.0")
     console.log(dep, uns)
     depricated.style.display= dep ? "block" : "none"
     unsupported.style.display= uns ? "block" : "none"
-    start.style.display= !uns ? "block" : "none"
+    start.style.display= !uns ? "inline-block" : "none"
 })
