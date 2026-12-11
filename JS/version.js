@@ -4,6 +4,7 @@ var verSel=document.getElementById("versions")
 var depricated=document.getElementById("depricated")
 var unsupported=document.getElementById("unsupported")
 var curver="0.0.0"
+var hahapath
 async function ver(){
     try{
         const versions = await fetch("https://api.github.com/repos/FEZModding/HAT/releases")
@@ -48,12 +49,12 @@ async function HAHAver(){
         }else{
             var list= await versions.json()
             var release=list[0]
-            if(compareVer(HAHAVer,getver(release),false)){
+            if(compareVer(getver(release),HAHAVer,false)){
+                hahapath=release
                 echo("-title-|-New HARDHAT Version Available")
                 echo("New HARDHAT Version Available")
-
+                HAHAINS.style.display="block"
             }else{
-                echo("-title-|-New HARDHAT Version Not Available")
                 echo("New HARDHAT Version Not Available")
 
             }

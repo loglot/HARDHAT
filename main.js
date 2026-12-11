@@ -19,6 +19,10 @@ const createWindow = () => {
   window=win
 
 }
+function restart(e){
+    app.relaunch()
+    app.exit()
+}
 function execute(e,command, log="normal"){
     // console.log(command)
     
@@ -61,5 +65,6 @@ app.whenReady().then(() => {
   createWindow()
   ipcMain.on('write', write)
   ipcMain.on('exec', execute)
+  ipcMain.on('restart', restart)
     console.log(os.platform())
 })

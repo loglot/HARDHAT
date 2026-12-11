@@ -58,6 +58,9 @@ window.electronAPI.onLog((text) => {
                 // running=false
                 path.value=parsed[1]
                 break
+            case("-restart"):
+                window.electronAPI.restart()
+                break
             case("-MOD"):
                 populateMod(parsed[1])
                 break
